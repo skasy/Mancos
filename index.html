@@ -54,7 +54,7 @@ section.club{background:linear-gradient(180deg,#21140a,var(--noche));border-top:
 @media(max-width:360px){#g-armas{gap:7px}#g-armas .ficha{padding:7px}#g-armas .foto{margin:-7px -7px 8px;width:calc(100% + 14px)}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
 .tabs button{background:var(--olivo);color:var(--arena);border:1px solid var(--linea);padding:9px 18px;font:600 1rem Barlow,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--naranja);color:#111;border-color:var(--naranja)}
+.tabs button[aria-expanded=true],.tabs button[aria-selected=true]{background:var(--naranja);color:#111;border-color:var(--naranja)}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 table{border-collapse:collapse;width:100%;background:var(--panel)}
 td,th{padding:10px 14px;border-bottom:1px solid var(--linea);text-align:left}th{color:var(--naranja);font-weight:600}
@@ -77,6 +77,19 @@ footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
 @media(max-width:800px){.hero .wrap,.dos{grid-template-columns:1fr}.hero img{max-width:260px;order:-1}}
 .visor{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:56px 18px 22px}.visor.abierto{display:flex}.visor img{max-width: min(96vw,1500px);max-height:88vh;object-fit:contain;box-shadow:0 0 35px #000}.visor-cerrar{position:absolute;top:12px;right:16px;border:1px solid var(--arena);background:#202418;color:#fff;font:600 1rem Barlow,sans-serif;padding:10px 16px;cursor:pointer}.visor-ayuda{position:absolute;top:18px;left:16px;color:#ddd;font-size:.9rem}.visor-modos{display:none;position:absolute;top:54px;left:16px;right:100px;gap:8px;flex-wrap:wrap}.visor-modos.visible{display:flex}.visor-modos button{background:#11150d;color:var(--arena);border:1px solid var(--linea);padding:8px 13px;font:600 .95rem Barlow,sans-serif;cursor:pointer}.visor-modos button[aria-pressed=true]{background:var(--naranja);color:#111;border-color:var(--naranja)}@media(max-width:700px){.visor{padding:104px 8px 12px}.visor img{max-width:98vw;max-height:78vh}.visor-cerrar{top:8px;right:8px}.visor-modos{top:48px;left:8px;right:8px}.visor-modos button{flex:1;padding:7px 8px;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+
+.modos-acordeon{display:grid;gap:10px}
+.modos-acordeon details{background:var(--panel);border:1px solid var(--linea)}
+.modos-acordeon summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--arena);border-left:4px solid var(--naranja)}
+.modos-acordeon details[open] summary{color:var(--naranja)}
+.modos-acordeon .ficha{border:0;border-top:1px solid var(--linea)}
+.modos-acordeon .ficha h3{display:none}
+.equipo-acordeon{display:grid;gap:12px;margin-top:48px}
+.equipo-acordeon details{background:var(--panel);border:1px solid var(--linea)}
+.equipo-acordeon summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--arena);border-left:4px solid var(--naranja)}
+.equipo-acordeon details[open]>summary{color:var(--naranja)}
+.equipo-acordeon .rejilla{padding:16px;border-top:1px solid var(--linea)}
 </style>
 </head>
 <body>
@@ -112,19 +125,20 @@ footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
 <section id="modos"><div class="wrap">
 <h2>Modos de juego</h2>
 <p class="intro">El multijugador se divide en cinco modos. Si estás empezando, prueba Assault antes de pasar a Uplink.</p>
-<div class="rejilla" id="g-modos"></div>
+<div id="g-modos" class="modos-acordeon"></div>
 </div></section>
 
 <section id="equipo"><div class="wrap">
 <h2>Armas y equipamiento</h2>
-<div class="rejilla" id="g-equipo"></div>
-<h3 style="margin-top:48px">Armas principales</h3>
-<div class="tabs" role="tablist" id="tabs-armas"></div>
-<div class="tabs" role="tablist" aria-label="Tipo de arma" id="tabs-tipos"></div>
-<h3 id="titulo-armas"></h3>
-<div class="rejilla" id="g-armas"></div>
-<h3 style="margin-top:48px">Accesorios</h3>
-<div class="rejilla" id="g-acc"></div>
+<h3>Armas principales</h3>
+<div class="tabs" role="group" aria-label="Facción" id="tabs-armas"></div>
+<div class="tabs" role="group" aria-label="Tipo de arma" id="tabs-tipos" hidden></div>
+<h3 id="titulo-armas" hidden></h3>
+<div class="rejilla" id="g-armas" hidden></div>
+<div class="equipo-acordeon">
+<details><summary>Equipamiento general</summary><div class="rejilla" id="g-equipo"></div></details>
+<details><summary>Accesorios</summary><div class="rejilla" id="g-acc"></div></details>
+</div>
 </div></section>
 
 <section id="combate"><div class="wrap">
@@ -207,10 +221,16 @@ const ACC=[
 {n:'Linterna táctica IR',d:'Añadida en la actualización 1.8. Solo afecta a quien lleva gafas de visión nocturna.'},
 {n:'Láser IR',d:'Añadido en la 1.8. Solo lo ven los usuarios con visión nocturna.'}];
 
-const ARMAS={MARSOC:{Rifleman:['AK5C','HK416','MK16','M39 EMR','AUG A3'],Specialist:["Ballistic Shield", "Vector", "552 Commando", "M870", "M1014", "P90", "MP7A2", "MP5", "MK18", "MCX Virtus"],Support:["L86A2 LSW", "M249", "M240L", "M27"],Marksman:["M27","M39 EMR","MK17","M40A5"]},VOLK:{Rifleman:[],Specialist:[],Support:[],Marksman:[]}};
+const ARMAS={MARSOC:{Rifleman:['AK5C','HK416','MK16','M39 EMR','AUG A3'],Specialist:["Ballistic Shield", "Vector", "552 Commando", "M870", "M1014", "P90", "MP7A2", "MP5", "MK18", "MCX Virtus"],Support:["L86A2 LSW", "M249", "M240L", "M27"],Marksman:["M27","M39 EMR","MK17","M40A5"]},VOLK:{Rifleman:["AKM", "AK-12", "AK-103", "FAMAS", "SKS", "RPK-74M"],Specialist:[],Support:[],Marksman:[]}};
 
 /* Fichas completas de armas: clave = nombre en minúsculas con guiones (igual que la foto). Barras: valor de 0 a 100 */
 const FICHA_ARMAS={
+"volk-akm":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Medio", 36], "cad": ["600 RPM", 45], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
+"volk-ak-12":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Bajo", 30], "cad": ["700 RPM", 53], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
+"volk-ak-103":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Medio", 36], "cad": ["600 RPM", 45], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
+"volk-famas":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Bajo", 30], "cad": ["1000 RPM", 77], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "25 balas × 4 cargadores", "modos": "Semiautomático / ráfaga de 3"},
+"volk-sks":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Medio", 49], "cad": ["40 RPM", 10], "ret": ["Alto", 61], "vel": ["Pesada", 79], "carg": "20 balas × 4 cargadores", "modos": "Semiautomático"},
+"volk-rpk-74m":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Medio", 43], "cad": ["600 RPM", 45], "ret": ["Alto", 59], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
 "marksman-m27": {"f": "MARSOC", "c": "MARKSMAN", "dano": ["Bajo", 30], "cad": ["800 RPM", 61], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 2 cargadores", "modos": "Semiautomático / automático"}, "marksman-m39-emr": {"f": "MARSOC", "c": "MARKSMAN", "dano": ["Medio", 48], "cad": ["60 RPM", 10], "ret": ["Muy alto", 100], "vel": ["Pesada", 79], "carg": "20 balas × 2 cargadores", "modos": "Semiautomático"}, "marksman-mk17": {"f": "MARSOC", "c": "MARKSMAN", "dano": ["Medio", 43], "cad": ["600 RPM", 46], "ret": ["Muy bajo", 10], "vel": ["Pesada", 80], "carg": "20 balas × 2 cargadores", "modos": "Semiautomático / automático"}, "marksman-m40a5": {"f": "MARSOC", "c": "MARKSMAN", "dano": ["Muy alto", 94], "cad": ["12 RPM", 10], "ret": ["Muy alto", 100], "vel": ["Pesada", 80], "carg": "5 balas × 7 cargadores", "modos": "Acción de cerrojo"},
 
 "l86a2-lsw": {"f": "MARSOC", "c": "SUPPORT", "dano": ["Bajo", 31], "cad": ["610 RPM", 47], "ret": ["Bajo", 33], "vel": ["Pesada", 80], "carg": "100 balas × 3 cargadores", "modos": "Semiautomático / automático"}, "m249": {"f": "MARSOC", "c": "SUPPORT", "dano": ["Bajo", 30], "cad": ["650 RPM", 49], "ret": ["Bajo", 33], "vel": ["Muy pesada", 77], "carg": "200 balas × 3 cargadores", "modos": "Automático"}, "m240l": {"f": "MARSOC", "c": "SUPPORT", "dano": ["Medio", 43], "cad": ["550 RPM", 42], "ret": ["Bajo", 37], "vel": ["Muy pesada", 76], "carg": "75 balas × 6 cargadores", "modos": "Automático"}, "m27": {"f": "MARSOC", "c": "SUPPORT", "dano": ["Bajo", 30], "cad": ["800 RPM", 61], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 7 cargadores", "modos": "Semiautomático / automático"},
@@ -263,7 +283,8 @@ const ficha=(o)=>`<article class="ficha${o.p?' pend':''}${o.c?' '+o.c:''}">${o.f
 const lista=(id,a)=>$(id).innerHTML=a.map(x=>`<li>${esc(x)}</li>`).join('');
 const vacio=(id,txt)=>$(id).innerHTML=ficha({n:'Próximamente',d:txt,p:1});
 
-$('g-modos').innerHTML=MODOS.map(ficha).join('');
+$('g-modos').innerHTML=MODOS.map(m=>`<details name="modos-juego"><summary>${esc(m.n)}</summary>${ficha(m)}</details>`).join('');
+$('g-modos').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS' && e.target.open){$('g-modos').querySelectorAll('details').forEach(d=>{if(d!==e.target)d.open=false;});}},true);
 $('g-equipo').innerHTML=EQUIPO.map(ficha).join('');
 $('g-acc').innerHTML=ACC.map(ficha).join('');
 $('t-dano').innerHTML=DANO.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
@@ -294,19 +315,24 @@ $('g-ligas').innerHTML=LIGAS.map(l=>ficha({n:l.n,e:l.e,d:l.d,x:l.l?`<p><a href="
 const barra=(e,v)=>`<div class="est"><span>${e}</span><b>${v[0]}</b><i style="--v:${v[1]}%"></i></div>`;
 const armaCompleta=(n,s,d)=>ficha({n,c:'arma',t:d.f+' - '+d.c,f:foto(`img/armas/${s}.webp`,n,'ancha'),
  x:`<div class="datos">${barra('Daño',d.dano)}${barra('Cadencia',d.cad)}${barra('Retroceso',d.ret)}${barra('Velocidad de movimiento',d.vel)}</div><div>Cargador: <b>${d.carg}</b><br>Modos de disparo: <b>${d.modos}</b></div>`});
-let faccionArmas='MARSOC', tipoArmas='Rifleman';
+let faccionArmas=null, tipoArmas=null;
 function pintaArmas(f,t){
   faccionArmas=f; tipoArmas=t;
+  $('tabs-tipos').hidden=!f;
+  $('titulo-armas').hidden=!t;
+  $('g-armas').hidden=!t;
+  document.querySelectorAll('#tabs-armas button').forEach(b=>b.setAttribute('aria-expanded',b.dataset.f===f));
+  if(!f){$('tabs-tipos').innerHTML='';}
+  else {$('tabs-tipos').innerHTML=Object.keys(ARMAS[f]).map(k=>`<button type="button" data-t="${k}" aria-controls="g-armas" aria-expanded="${k===t}">${k}</button>`).join('');}
+  if(!t){$('titulo-armas').textContent='';$('g-armas').innerHTML='';return;}
   const l=ARMAS[f][t];
   $('titulo-armas').textContent=f+' - '+t.toUpperCase();
-  $('tabs-tipos').innerHTML=Object.keys(ARMAS[f]).map(k=>`<button role="tab" data-t="${k}" aria-selected="${k===t}">${k}</button>`).join('');
-  $('g-armas').innerHTML=l.length?l.map(n=>{const k=(f==='MARSOC' && t==='Marksman'?'marksman-':'')+slug(n);return FICHA_ARMAS[k]?armaCompleta(n,k,FICHA_ARMAS[k]):ficha({n,p:1,d:'Ficha pendiente.'});}).join(''):ficha({n:'Próximamente',d:'Pendiente de añadir armamento de '+f+' - '+t+'.',p:1});
-  document.querySelectorAll('#tabs-armas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===f));
+  $('g-armas').innerHTML=l.length?l.map(n=>{const k=(f==='VOLK'?'volk-':f==='MARSOC' && t==='Marksman'?'marksman-':'')+slug(n);return FICHA_ARMAS[k]?armaCompleta(n,k,FICHA_ARMAS[k]):ficha({n,p:1,d:'Ficha pendiente.'});}).join(''):ficha({n:'Próximamente',d:'Pendiente de añadir armamento de '+f+' - '+t+'.',p:1});
 }
-$('tabs-armas').innerHTML=Object.keys(ARMAS).map(f=>`<button role="tab" data-f="${f}">${f}</button>`).join('');
-$('tabs-armas').onclick=e=>{if(e.target.dataset.f)pintaArmas(e.target.dataset.f,tipoArmas)};
-$('tabs-tipos').onclick=e=>{if(e.target.dataset.t)pintaArmas(faccionArmas,e.target.dataset.t)};
-pintaArmas('MARSOC','Rifleman');
+$('tabs-armas').innerHTML=Object.keys(ARMAS).map(f=>`<button type="button" aria-controls="tabs-tipos" aria-expanded="false" data-f="${f}">${f}</button>`).join('');
+$('tabs-armas').onclick=e=>{if(e.target.dataset.f)pintaArmas(e.target.dataset.f===faccionArmas?null:e.target.dataset.f,null)};
+$('tabs-tipos').onclick=e=>{if(e.target.dataset.t)pintaArmas(faccionArmas,e.target.dataset.t===tipoArmas?null:e.target.dataset.t)};
+pintaArmas(null,null);
 
 const club=(id,a,txt)=>a.length?$(id).innerHTML=a.map(p=>ficha({n:p.n,d:p.r,f:p.id?foto(`img/jugadores/${p.id}.jpg`,p.n):''})).join(''):vacio(id,txt);
 club('g-jugadores',JUGADORES,'La plantilla actual se publicará aquí.');
