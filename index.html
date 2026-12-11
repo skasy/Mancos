@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mancos MNC · Agrupación española de Onward VR</title>
+<meta name="description" content="Mancos (MNC): agrupación española de Onward VR. Guía para principiantes con modos, mapas, armas y consejos, y la sección del club con jugadores, equipos y leyendas.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#0e100b;--olivo:#1b1f14;--panel:#252a1b;--linea:#3a4128;--arena:#d8cfae;--tenue:#9c9878;--naranja:#f28a1a;--rojo:#b8221f;--gualda:#e8b414}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--noche);color:var(--arena);font:17px/1.6 Barlow,system-ui,sans-serif;
+background-image:linear-gradient(rgba(242,138,26,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,138,26,.035) 1px,transparent 1px);background-size:48px 48px}
+h1,h2,h3{font-family:'Saira Stencil One','Impact',sans-serif;font-weight:400;line-height:1.1;margin:0 0 .5em;letter-spacing:.02em}
+h2{font-size:clamp(2rem,4.5vw,3rem);color:#fff}h3{font-size:1.35rem;color:var(--naranja)}
+a{color:var(--naranja)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gualda);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.rayas{height:10px;background:repeating-linear-gradient(-45deg,var(--naranja) 0 14px,#111 14px 28px)}
+nav{position:sticky;top:0;z-index:9;background:rgba(14,16,11,.95);border-bottom:2px solid var(--naranja);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;align-items:center;gap:6px;overflow-x:auto;white-space:nowrap}
+nav img{width:40px;height:40px;margin:6px 10px 6px 0}
+nav a{color:var(--arena);text-decoration:none;padding:20px 12px;font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--naranja)}
+.hero{padding:56px 0 64px;border-bottom:1px solid var(--linea)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);color:#fff}
+.hero h1 span{display:block;color:var(--naranja)}
+.hero p{max-width:34em;color:var(--arena)}
+.hero img{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 0 40px rgba(242,138,26,.28))}
+.btn{display:inline-block;background:var(--naranja);color:#111;text-decoration:none;font-weight:600;padding:12px 22px;margin:8px 10px 0 0;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.btn.alt{background:transparent;color:var(--arena);box-shadow:inset 0 0 0 2px var(--linea)}
+section{padding:72px 0;border-bottom:1px solid var(--linea)}
+section.club{background:linear-gradient(180deg,#21140a,var(--noche));border-top:4px solid var(--naranja)}
+.intro{max-width:44em;color:var(--tenue);margin-bottom:32px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ficha{background:var(--panel);border:1px solid var(--linea);border-left:4px solid var(--naranja);padding:20px;position:relative}
+.ficha h3{margin-bottom:.3em}.ficha p{margin:0 0 .6em;font-size:.97rem}.ficha p:last-child{margin:0}
+.ficha .etq{display:inline-block;background:#111;color:var(--gualda);font-size:.8rem;font-weight:600;padding:2px 8px;margin-bottom:10px}
+.foto{aspect-ratio:4/3;background:#13150e;margin:-20px -20px 16px;width:calc(100% + 40px);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--linea)}
+.foto img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}.foto img:focus-visible{outline:3px solid var(--gualda);outline-offset:-3px}
+.foto.vacio::after{content:"Foto pendiente";color:var(--tenue);font-size:.85rem;border:1px dashed var(--linea);padding:6px 12px}
+.ficha.pend{border-left-color:var(--linea);opacity:.85}
+#g-armas{grid-template-columns:repeat(2,minmax(0,1fr))}.ficha.arma{grid-column:auto}.foto.ancha{aspect-ratio:5/2}
+.est{display:grid;grid-template-columns:1fr auto;gap:2px 12px;margin-bottom:10px;font-size:.92rem}
+.est span{color:var(--tenue)}.est b{color:#fff;font-weight:600}
+.est i{grid-column:1/-1;height:10px;background:#0b0c08;border:1px solid var(--linea);position:relative}
+.est i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--naranja)}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;margin-bottom:12px}
+.datos+div{border-top:1px solid var(--linea);padding-top:10px;font-size:.95rem}.datos+div b{color:#fff}
+@media(max-width:700px){#g-armas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#g-armas .ficha{padding:10px;border-left-width:3px}#g-armas .foto{margin:-10px -10px 10px;width:calc(100% + 20px)}#g-armas .ficha h3{font-size:1.05rem}#g-armas .ficha p{font-size:.86rem}#g-armas .datos{grid-template-columns:1fr;gap:3px}#g-armas .est{font-size:.78rem}#g-armas .est i{height:7px}.datos{grid-template-columns:1fr}}
+@media(max-width:360px){#g-armas{gap:7px}#g-armas .ficha{padding:7px}#g-armas .foto{margin:-7px -7px 8px;width:calc(100% + 14px)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{background:var(--olivo);color:var(--arena);border:1px solid var(--linea);padding:9px 18px;font:600 1rem Barlow,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--naranja);color:#111;border-color:var(--naranja)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+td,th{padding:10px 14px;border-bottom:1px solid var(--linea);text-align:left}th{color:var(--naranja);font-weight:600}
+td:last-child{font-weight:600;color:#fff;white-space:nowrap}
+ul.lista{padding:0;list-style:none;margin:0}
+ul.lista li{padding:10px 0 10px 28px;border-bottom:1px solid var(--linea);position:relative}
+ul.lista li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;background:var(--naranja);clip-path:polygon(0 0,100% 50%,0 100%)}
+details{background:var(--panel);border:1px solid var(--linea);margin-bottom:10px}
+summary{cursor:pointer;padding:14px 18px;font-weight:600;color:#fff}details p{padding:0 18px 14px;margin:0}
+.nota{border:1px dashed var(--naranja);padding:14px 18px;color:var(--tenue);margin-top:24px}
+.bandera{height:6px;background:linear-gradient(90deg,var(--rojo) 25%,var(--gualda) 25% 75%,var(--rojo) 75%);margin-bottom:18px;width:120px}
+footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
+@media(max-width:800px){.hero .wrap,.dos{grid-template-columns:1fr}.hero img{max-width:260px;order:-1}}
+.visor{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:56px 18px 22px}.visor.abierto{display:flex}.visor img{max-width: min(96vw,1500px);max-height:88vh;object-fit:contain;box-shadow:0 0 35px #000}.visor-cerrar{position:absolute;top:12px;right:16px;border:1px solid var(--arena);background:#202418;color:#fff;font:600 1rem Barlow,sans-serif;padding:10px 16px;cursor:pointer}.visor-ayuda{position:absolute;top:18px;left:16px;color:#ddd;font-size:.9rem}@media(max-width:700px){.visor{padding:58px 8px 12px}.visor img{max-width:98vw;max-height:85vh}.visor-cerrar{top:8px;right:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap">
+<img src="img/logo.png" alt="Escudo Mancos">
+<a href="#onward">El juego</a><a href="#modos">Modos</a><a href="#equipo">Armas y equipo</a><a href="#combate">Daño</a><a href="#mapas">Mapas</a><a href="#ligas">Ligas</a><a href="#consejos">Consejos</a><a href="#club">El club</a>
+</div></nav>
+<div class="rayas"></div>
+
+<header class="hero"><div class="wrap">
+<div>
+<div class="bandera"></div>
+<h1>Mancos<span>Onward VR en español</span></h1>
+<p>Somos una agrupación de jugadores españoles de Onward, el shooter militar táctico en realidad virtual. Aquí tienes una guía para empezar sin sufrir de más y, además, la casa del club: jugadores, equipos y leyendas.</p>
+<a class="btn" href="#onward">Empezar la guía</a><a class="btn alt" href="#club">Conocer el club</a>
+</div>
+<img src="img/logo.png" alt="Escudo de Mancos MNC: dos soldados con visores de realidad virtual ante la bandera de España">
+</div></header>
+
+<main>
+<section id="onward"><div class="wrap">
+<h2>Qué es Onward</h2>
+<p class="intro">Un FPS militar de realidad virtual desarrollado por Downpour Interactive. Es muy aclamado por sus armas realistas y su combate crudo: los enfrentamientos pueden resolverse en menos de un segundo y una o dos balas deciden quién vive.</p>
+<div class="dos">
+<div class="ficha"><h3>Cómo se juega</h3>
+<p>Hay modo un jugador, para eliminar enemigos tú solo, y multijugador, con hasta 10 jugadores.</p>
+<p>Dos facciones, <b>MARSOC</b> y <b>VOLK</b>, y cuatro clases. Eliges una, preparas el equipo y entras. En cada ronda se alternan las facciones.</p></div>
+<div class="ficha"><h3>Caer herido</h3>
+<p>Si te hieren de gravedad, mueres o caes moribundo. Moribundo no puedes moverte, pero sí pedir ayuda por radio.</p>
+<p>Un compañero puede clavarte la jeringa en el cuerpo caído: recuperas el 50 % de salud y vuelves a moverte. Con 2 puntos de coste de equipo llevas una jeringa extra.</p></div>
+</div></div></section>
+
+<section id="modos"><div class="wrap">
+<h2>Modos de juego</h2>
+<p class="intro">El multijugador se divide en cinco modos. Si estás empezando, prueba Assault antes de pasar a Uplink.</p>
+<div class="rejilla" id="g-modos"></div>
+</div></section>
+
+<section id="equipo"><div class="wrap">
+<h2>Armas y equipamiento</h2>
+<div class="rejilla" id="g-equipo"></div>
+<h3 style="margin-top:48px">Armas principales</h3>
+<div class="tabs" role="tablist" id="tabs-armas"></div>
+<div class="rejilla" id="g-armas"></div>
+<h3 style="margin-top:48px">Accesorios</h3>
+<div class="rejilla" id="g-acc"></div>
+</div></section>
+
+<section id="combate"><div class="wrap">
+<h2>Resistencia y daño</h2>
+<p class="intro">Tu salud base es de 30 HP. Un chaleco antibalas suma 26 HP extra para la parte superior del cuerpo. Los fusiles de cerrojo matan de un disparo en cualquier zona.</p>
+<div class="dos">
+<div><table><thead><tr><th>Zona o situación</th><th>Multiplicador</th></tr></thead><tbody id="t-dano"></tbody></table>
+<p style="font-size:.9rem;color:var(--tenue)">Las granadas siempre hacen 20 de daño explosivo. El cuchillo, aunque toque una extremidad, es bloqueado por el chaleco.</p></div>
+<div><ul class="lista" id="l-estado"></ul></div>
+</div>
+<div class="ficha" style="margin-top:28px"><h3>Supresión</h3>
+<p>Cuando te disparan cerca, detona un explosivo o hieren a un aliado a tu lado, tu visión se vuelve borrosa y oscura. No hace daño, pero te avisa de que alguien te ha localizado y es muy intimidante. Cuanto más cerca pasa el disparo, más fuerte es. Sirve para frenar el avance enemigo y para abrir el tuyo, por eso el fuego de apoyo importa.</p></div>
+</div></section>
+
+<section id="mapas"><div class="wrap">
+<h2>Mapas</h2>
+<p class="intro">Aprender el mapa aporta más al equipo que tener buena puntería. Añade capturas con los nombres de las posiciones en <code>img/mapas/</code>.</p>
+<div class="rejilla" id="g-mapas"></div>
+<details class="glosario-mapa"><summary>Quarantine: nombres de las zonas en español</summary>
+<div class="dos" style="padding:0 18px 16px"><ul class="lista">
+<li>Muro Norte · Patio del Muro Norte</li><li>Contenedor verde · Camiones de caudales</li><li>Pasillo Noroeste · Callejón Noroeste</li><li>Camión · Tanque Norte · Coche blanco</li><li>Impacto · Ala · Tejado Norte · Patio del Tejado Norte</li><li>Contenedores del motel · Motel</li><li>Callejón trasero · Torre VOLK · Patio del Ala</li><li>Cabina Shell · Centro incendiado</li>
+</ul><ul class="lista"><li>Transporte blindado · Gasolina para blindados</li><li>Patio del tanque · Foso Sarlacc · Centro comercial</li><li>Edificio objetivo Este · Sombras Oeste</li><li>Gasolinera · Garaje de la gasolinera</li><li>Ambulancia · Hospital · Oficina de correos</li><li>Torre Sureste · Roca Sur · Almacén</li><li>Dunas del Sur</li></ul></div></details>
+</div></section>
+
+<section id="ligas"><div class="wrap">
+<h2>Ligas de Onward</h2>
+<div class="rejilla" id="g-ligas"></div>
+</div></section>
+
+<section id="consejos"><div class="wrap">
+<h2>Consejos para empezar</h2>
+<div class="dos">
+<div><h3>Normas del juego</h3><ul class="lista" id="l-normas"></ul></div>
+<div><h3>Arma principal</h3><ul class="lista" id="l-principal"></ul></div>
+</div>
+<h3 style="margin-top:40px">Arma secundaria y lanzables</h3>
+<ul class="lista" id="l-secundaria"></ul>
+</div></section>
+
+<section id="club" class="club"><div class="wrap">
+<h2>El club Mancos</h2>
+<p class="intro">Aquí vive lo que nos hace distintos: quiénes somos, cómo nos organizamos y quién ha dejado huella. Edita los datos al inicio del script para añadir gente.</p>
+<h3>Jugadores actuales</h3><div class="rejilla" id="g-jugadores"></div>
+<h3 style="margin-top:44px">Equipos</h3><div class="rejilla" id="g-equipos"></div>
+<h3 style="margin-top:44px">Jugadores leyenda</h3><div class="rejilla" id="g-leyendas"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Mancos MNC · Agrupación española de Onward VR. Onward es un juego de Downpour Interactive; esta web es una iniciativa de aficionados.</p>
+<p>La guía se basa en la información de la página de Onward de <a href="https://en.namu.wiki/w/Onward">namu.wiki</a>, adaptada al español. Revisa su licencia (CC BY-NC-SA) antes de reutilizar textos.</p>
+</div></footer>
+
+<div class="visor" id="visor-imagen" role="dialog" aria-modal="true" aria-label="Imagen ampliada" aria-hidden="true"><span class="visor-ayuda">Pulsa fuera de la imagen o ESC para cerrar</span><button class="visor-cerrar" type="button">Cerrar ✕</button><img src="" alt=""></div>
+<script>
+/* =====================  DATOS: EDITA AQUÍ PARA AÑADIR CONTENIDO  =====================
+   Fotos: mapas → img/mapas/<id>.jpg · armas → img/armas/<id>.jpg · jugadores → img/jugadores/<id>.jpg
+   Si no existe la foto, se muestra "Foto pendiente". */
+const MODOS=[
+{n:'Uplink',e:'Modo principal de la Onward League',d:['Se parece al modo de bombas de otros FPS. MARSOC debe llegar al receptor satelital que custodia VOLK, introducir el código de hackeo de 7 dígitos en la tableta y enviarlo. VOLK intenta impedirlo.','No hay reaparición. Gana el primer equipo en llegar a 4 puntos: 1 punto por eliminar a todos y 2 puntos por enviar el código. El código se consulta en la tableta con el botón «CÓDIGO». VOLK gana la ronda si agota el tiempo o elimina a MARSOC.']},
+{n:'Assault',e:'El más amable para empezar',d:['Añade reaparición y una carga del código que no termina la ronda al instante: VOLK puede matar al soldado que carga y cancelarla, así que hay remontadas.','Existe el líder de escuadrón: quien muere reaparece junto a él. Si no te gusta esperar muerto en Uplink, este modo es para ti.']},
+{n:'Escort',e:'Escolta',d:['MARSOC debe escoltar a un «factor», elegido al azar o voluntario, hasta una de las dos salidas, ambas en mitad de las líneas enemigas. VOLK gana si lo elimina o evita la huida antes de que acabe el tiempo.','El factor no lleva arma principal, solo pistola. Importa proteger bien, pero también la agilidad.']},
+{n:'Fire Fight',e:'6 contra 6',d:['Se gana eliminando al equipo contrario o manteniendo el disco duro objetivo hasta que aterrice el helicóptero y escapas a bordo.','Dos jugadores por equipo empiezan con desfibrilador y pueden revivir a un compañero muerto o moribundo. Si caen todos los desfibriladores, no hay más reanimaciones. No hay reaparición.']},
+{n:'Co-Op y Mercenary',e:'Contra la IA',d:['Misiones cooperativas contra enemigos controlados por el juego. Mercenary es un modo roguelike que se juega en solitario o en cooperativo.','Ficha detallada pendiente.'],p:1}];
+
+const EQUIPO=[
+{n:'Arma principal',d:'Va en el abdomen. Los cargadores iniciales dependen de la clase (máximo 5). Más potente, con poca caída, buena supresión y mucho alcance, pero con retroceso y vibración fuertes: dispara en ráfagas cortas y apuntando bien.'},
+{n:'Arma secundaria',d:'Va en una funda en la pierna, cuya posición se cambia en ajustes. Poca munición y poco daño, pero se saca más rápido que recargar. Un disparo a la cabeza mata. Estorba al usar la jeringa, por eso muchos la tiran al empezar.'},
+{n:'Armas arrojadizas',d:'Granadas, humo (gris, rojo y blanco), cegadoras y barras luminosas. Son el mejor equipo para crear variables: úsalas sin miedo. La cegadora suprime más que una granada normal.'},
+{n:'Jeringa',d:'Quita el sangrado y el desenfoque y revive aliados moribundos. No restaura la salud ni la resistencia. Capacidad: 1, o 2 con la bolsa ampliada.'},
+{n:'Radio',d:'Coloca el mando en el pecho izquierdo y pulsa el gatillo, o usa el botón de la radio con la mano baja. Es esencial para comunicarte. En Assault y Fire Fight también hay una radio en la tienda de espera.'},
+{n:'Cuchillo',d:'En la vaina del pecho izquierdo. A los principiantes les causa fuego amigo al buscar compañeros caídos. Casi todo son tiroteos frontales, pero a corta distancia sirve para acabar en silencio con un objetivo.'},
+{n:'Tableta',d:'Lo más importante y lo más difícil de dominar. Da la posición de aliados, permite verificar pasos (¿amigo o enemigo?) y acoplar drones aéreos y terrestres. En Co-Op muestra las cajas de munición.'}];
+
+const ACC=[
+{n:'Silenciador',d:'Imprescindible en Co-Op. No reduce el daño. En JcJ no es obligatorio, pero oculta algo tu posición a media distancia. Cuesta de 3 a 4 puntos.'},
+{n:'Empuñadura delantera',d:'Vertical en MARSOC y angular en VOLK; mismo rendimiento. Reduce mucho el retroceso y la vibración.'},
+{n:'Mira láser',d:'Marca el impacto con un láser rojo. Con visión nocturna el contorno se ve más marcado, pero el enemigo también te ve.'},
+{n:'Linterna táctica',d:'Exclusiva de especialistas. Ciega a aliados y enemigos en su alcance. Se suele usar quitándole la munición a un arma secundaria y dejándola en callejones para frenar el avance.'},
+{n:'Linterna táctica IR',d:'Añadida en la actualización 1.8. Solo afecta a quien lleva gafas de visión nocturna.'},
+{n:'Láser IR',d:'Añadido en la 1.8. Solo lo ven los usuarios con visión nocturna.'}];
+
+const ARMAS={MARSOC:['FN FNC','MK16','P90','M16A4','M39 EMR','Mk.18','MCX','SG550','MP5','MP7','M1014','M249','SA80','M240','M40A5'],VOLK:[]};
+
+/* Fichas completas de armas: clave = nombre en minúsculas con guiones (igual que la foto). Barras: valor de 0 a 100 */
+const FICHA_ARMAS={
+'m16a4':{f:'MARSOC',c:'Fusilero',dano:['Bajo',31],cad:['800 RPM',63],ret:['Muy bajo',10],vel:['Media',87],carg:'30 balas × 4 cargadores',modos:'Semiautomático / ráfaga de 3'},
+'mk16':{f:'MARSOC',c:'Fusilero',dano:['Media',44],cad:['625 RPM',49],ret:['Muy bajo',10],vel:['Media',87],carg:'30 balas × 4 cargadores',modos:'Semiautomático / automático'},
+'m39-emr':{f:'MARSOC',c:'Fusilero',dano:['Media',50],cad:['60 RPM',10],ret:['Media',35],vel:['Pesada',82],carg:'20 balas × 4 cargadores',modos:'Semiautomático'}};
+
+const DANO=[['Brazos y piernas','1,34x'],['Pecho','2,3x'],['Abdomen inferior','2,0x'],['Cabeza','6,0x'],['Disparo a través de obstáculos','−0,25x']];
+const ESTADO=['Menos de 20 y más de 11 de salud: la visión se vuelve algo gris.','Dos minutos y medio en ese estado sin tratar: sangrado, después estado moribundo y, al final, muerte.','Menos de 10: estado moribundo. Caes como un muñeco de trapo y no controlas el personaje; con la jeringa de un compañero te recuperas por debajo de 20.','Menos de 0: muerte total y pantalla de carga.','La jeringa no devuelve la salud: con menos de 20 HP no volverás a 30.'];
+
+const MAPAS=[
+{id:'cargo',n:'Cargo',t:'Pequeño',d:'Combate cuerpo a cuerpo con granadas explotando desde el primer segundo. Exige reflejos y puntería instantánea.'},
+{id:'tanker',n:'Tanker',t:'Nocturno',d:'Combate a bordo de un barco, en dos niveles: Planta 1 y Sótano 1. Las gafas de visión nocturna son esenciales y el fuego amigo es frecuente. Muchas escaleras: cuidado con la espalda.'},
+{id:'suburbia',n:'Suburbia',t:'Pequeño',d:'Tres edificios en el centro, distancias cortas y mucha cobertura, con zona de juegos incluida. Pide buen uso de lanzables.'},
+{id:'egress',n:'Egress',t:'Mediano',d:'Hotel, almacén y gasolinera dentro de la ciudad. Equilibrado y de caminos sencillos: se aprende rápido.'},
+{id:'bazaar',n:'Bazaar',t:'Mediano',d:'Combate en un mercado de inspiración de Oriente Medio. Mucha cobertura y muchos edificios accesibles: revisa cada puerta al pasar.'},
+{id:'turbine',n:'Turbine',t:'Mediano',d:'Una presa dividida en tres pisos (B1 y B2 entre ellos). Recorrido fácil, pero poco equilibrado, por lo que no entra en la Onward League.'},
+{id:'subway',n:'Subway',t:'Muy difícil',d:'Tres niveles: Planta Baja, B1 y B2. Muchos caminos y callejones; es normal perderse al principio. La planta baja es un pequeño mercado nocturno con carteles en coreano.'},
+{id:'quarantine',n:'Quarantine',t:'Grande',d:'De los más grandes tras Downfall. Más cobertura y variedad de edificios, y pide francotiradores, pero solo con experiencia: hay muchos escondites.'},
+{id:'abandoned',n:'Abandoned',t:'El más grande',d:'Restos de helicópteros estrellados y hangares de tanques. Es corto de ancho y largo de alto. Parece cubierto, pero es más abierto de lo que aparenta. Bueno con francotirador si eres muy hábil.'},
+{id:'downfall',n:'Downfall',t:'Grande',d:'Poca cobertura y muchos edificios: VOLK defiende cómodamente desde dentro. MARSOC debe cruzar con humo sin parar. Un buen francotirador enemigo lo hace aterrador.'},
+{id:'snowpick',n:'Snowpick',t:'Grande',d:'Campos nevados, hangares y túneles. Los pasos casi no se oyen y es difícil disparar con francotirador salvo que seas experto.'}];
+
+const LIGAS=[
+{n:'VRML',e:'VR Master League',d:['La Onward League nació en la VR Master League de 2017. Regiones: Norteamérica, Europa y Asia (APAC). Las finales se juegan en persona en un estadio de EE. UU.','Solo se compite en Uplink. Participan unos 100 equipos de todo el mundo; cada uno tiene un máximo de ocho miembros. Los comentaristas oficiales emiten por YouTube, hay premios por temporada y el campeón entra en el Salón de la Fama con una estrella. Es gratis y abierta a todos.']},
+{n:'SNAKELEAGUE',e:'Nueva liga',d:['La VR Master League de 2026 se suspendió provisionalmente al no anunciarse el calendario de reinicio durante meses, y se creó esta nueva liga.','Ahora solo admite equipos de Europa y Asia, con planes de ampliar a Norteamérica.'],l:'https://onward-snake-association.vercel.app/'}];
+
+const NORMAS=['No dispares durante la cuenta atrás de Uplink. Un solo tiro antes de empezar revela a la reaparición enemiga el punto de tu equipo (en MARSOC y también en VOLK, que en algunos mapas tiene varios).','Acostúmbrate a usar la tableta: tiene un papel enorme.','Si el chat de voz se pone tóxico, silencia al usuario en la sala de espera y sigue jugando.','Cuando te acostumbres, Uplink es el único modo donde se mide de verdad la habilidad y se reconoce entre jugadores.','Aprende el mapa antes que mejorar la puntería: aportas mucho más al equipo.','En VOLK te llamarán «camper». Ignóralo: defender cerca de la base es natural y, si te lo dicen, es que defiendes bien.','Para sobrevivir más, equipa chaleco antibalas: su precio vale la pena.','Para practicar tiro o investigar, usa el modo individual en vez de campos de tiro o el modo libre multijugador.'];
+const PRINCIPAL=['Si dudas, usa el AK5C (FN FNC) o el AK-12 del fusilero de cada facción. Con empuñadura delantera (+4 puntos) controlas el retroceso y matas si apuntas bien.','Practica con aumentos de 4x y 12x: en mapas de media y larga distancia puede que no veas al enemigo. Usa al menos 4x.','Recargar es más rápido que sacar la secundaria. Úsala solo como último recurso.','Cada arma tiene su propia velocidad de movimiento: elige clase y arma según tu estilo.','El MP7 no tiene buena fama entre los jugadores. Mejor evítalo.','Usa el rifle de francotirador cuando entiendas el mapa. Esperar a que el enemigo esté en la retaguardia para disparar no ayuda al equipo.'];
+const SECUNDARIA=['Los especialistas pueden poner linterna táctica a su arma secundaria. En VOLK, colócalas en callejones para cegar y frenar a los enemigos.','La secundaria del fusilero de MARSOC es la pistola de bengalas: no la uses salvo que te sobren puntos o quieras divertirte.','Hay jugadores excepcionales que disparan mejor con pistola que con el arma principal, pero no es lo normal.','Las cegadoras son muy buenas, úsalas. Desde el parche 1.8, si te alcanza una, la pantalla se pone negra en vez de blanca.','Puedes cocinar las granadas con el botón R3. Practica el tiempo en el campo de tiro para que exploten antes de que el enemigo reaccione.','Los objetos lanzados que vuelan o caen se pueden relanzar. La cegadora tiene mecha corta: si vuela hacia ti, busca cobertura. Si la granada rueda dentro de tu radio, devuélvela.','El humo confunde: bloquea la visión y apaga el sonido de los pasos. Sirve en mapas grandes, para salvar a un aliado o para llamar la atención y flanquear por otro lado.'];
+
+/* CLUB: añade objetos con id (nombre de foto), n (nombre), r (rol o descripción) */
+const JUGADORES=[]; /* ej.: {id:'nombre',n:'Nombre',r:'Fusilero · desde 2024'} */
+const EQUIPOS=[{n:'Mancos A',r:'Equipo del club'},{n:'Mancos B',r:'Equipo del club'},{n:'Mancos C',r:'Equipo del club'}];
+const LEYENDAS=[]; /* ej.: {id:'nombre',n:'Nombre',r:'Qué hizo por el club'} */
+
+/* ==============================  RENDER  ============================== */
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const rutaImagen=src=>src.replace(/^\.\//,'');
+const foto=(src,alt,c='')=>`<div class="foto ${c}"><img src="${rutaImagen(src)}" alt="${esc(alt)}" loading="lazy" decoding="async" role="button" tabindex="0" aria-label="Ampliar ${esc(alt)}" onerror="this.parentNode.classList.add('vacio');this.remove()"></div>`;
+const ficha=(o)=>`<article class="ficha${o.p?' pend':''}${o.c?' '+o.c:''}">${o.f||''}${o.t?`<span class="etq">${esc(o.t)}</span>`:''}<h3>${esc(o.n)}</h3>${o.e?`<p><b>${esc(o.e)}</b></p>`:''}${[].concat(o.d||[]).map(x=>`<p>${esc(x)}</p>`).join('')}${o.x||''}</article>`;
+const lista=(id,a)=>$(id).innerHTML=a.map(x=>`<li>${esc(x)}</li>`).join('');
+const vacio=(id,txt)=>$(id).innerHTML=ficha({n:'Próximamente',d:txt,p:1});
+
+$('g-modos').innerHTML=MODOS.map(ficha).join('');
+$('g-equipo').innerHTML=EQUIPO.map(ficha).join('');
+$('g-acc').innerHTML=ACC.map(ficha).join('');
+$('t-dano').innerHTML=DANO.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+lista('l-estado',ESTADO);lista('l-normas',NORMAS);lista('l-principal',PRINCIPAL);lista('l-secundaria',SECUNDARIA);
+$('g-mapas').innerHTML=MAPAS.map(m=>ficha({n:m.n,t:m.t,d:m.d,f:foto(`img/mapas/${m.id}.jpg`,'Mapa '+m.n)})).join('');
+$('g-ligas').innerHTML=LIGAS.map(l=>ficha({n:l.n,e:l.e,d:l.d,x:l.l?`<p><a href="${l.l}">Web de la liga</a></p>`:''})).join('');
+
+const barra=(e,v)=>`<div class="est"><span>${e}</span><b>${v[0]}</b><i style="--v:${v[1]}%"></i></div>`;
+const armaCompleta=(n,s,d)=>ficha({n,c:'arma',t:d.f+' · '+d.c,f:foto(`img/armas/${s}.jpg`,n+' con su estuche','ancha'),
+ x:`<div class="datos">${barra('Daño',d.dano)}${barra('Cadencia',d.cad)}${barra('Retroceso',d.ret)}${barra('Velocidad de movimiento',d.vel)}</div><div>Cargadores: <b>${d.carg}</b><br>Modos de fuego: <b>${d.modos}</b></div>`});
+function pintaArmas(f){
+  const l=ARMAS[f];
+  $('g-armas').innerHTML=l.length?l.map(n=>FICHA_ARMAS[slug(n)]?armaCompleta(n,slug(n),FICHA_ARMAS[slug(n)]):ficha({n,p:1,f:foto(`img/armas/${slug(n)}.jpg`,n),d:'Ficha pendiente.'})).join(''):ficha({n:'Armas de '+f,d:'Pendiente de añadir.',p:1});
+  document.querySelectorAll('#tabs-armas button').forEach(b=>b.setAttribute('aria-selected',b.dataset.f===f));
+}
+$('tabs-armas').innerHTML=Object.keys(ARMAS).map(f=>`<button role="tab" data-f="${f}">${f}</button>`).join('');
+$('tabs-armas').onclick=e=>{if(e.target.dataset.f)pintaArmas(e.target.dataset.f)};
+pintaArmas('MARSOC');
+
+const club=(id,a,txt)=>a.length?$(id).innerHTML=a.map(p=>ficha({n:p.n,d:p.r,f:p.id?foto(`img/jugadores/${p.id}.jpg`,p.n):''})).join(''):vacio(id,txt);
+club('g-jugadores',JUGADORES,'La plantilla actual se publicará aquí.');
+club('g-equipos',EQUIPOS);
+club('g-leyendas',LEYENDAS,'Aquí irán los jugadores que han hecho historia en Mancos.');
+
+// Ampliación común de fotografías: funciona con ratón, teclado y pantallas táctiles.
+const visor=document.getElementById('visor-imagen');
+const visorFoto=visor.querySelector('img');
+function abrirFoto(img){visorFoto.src=img.currentSrc||img.src;visorFoto.alt=img.alt;visor.classList.add('abierto');visor.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';visor.querySelector('button').focus();}
+function cerrarFoto(){visor.classList.remove('abierto');visor.setAttribute('aria-hidden','true');visorFoto.src='';document.body.style.overflow='';}
+document.addEventListener('click',e=>{const img=e.target.closest('.foto img');if(img)abrirFoto(img);});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.foto img')){e.preventDefault();abrirFoto(e.target);}if(e.key==='Escape'&&visor.classList.contains('abierto'))cerrarFoto();});
+visor.addEventListener('click',e=>{if(e.target===visor)cerrarFoto();});
+visor.querySelector('button').addEventListener('click',cerrarFoto);
+</script>
+</body>
+</html>

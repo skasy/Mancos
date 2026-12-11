@@ -1,0 +1,9 @@
+WEB MANCOS – INSTRUCCIONES
+
+Descomprime el ZIP completo en una carpeta. Deben quedar index.html e img/ al mismo nivel. No abras el HTML desde dentro del ZIP ni muevas index.html separado de img/.
+
+La web usa rutas relativas (img/armas/... y img/mapas/...), compatibles con abrir index.html en el ordenador y con publicarla en un alojamiento web. El diseño se adapta a ordenador, tablet y móvil. En la sección de armas se muestran dos tarjetas por fila también en pantallas pequeñas; al tocar una foto se amplía y se puede cerrar.
+
+Imágenes incluidas en este paquete: img/armas/m16a4.jpg, mk16.jpg, m39-emr.jpg y img/mapas/quarantine.jpg. Las otras fichas de armas/mapas no tienen fotografía incluida todavía y mostrarán “Foto pendiente”.
+
+Para publicar: sube index.html y toda la carpeta img conservando la estructura.
