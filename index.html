@@ -90,12 +90,22 @@ footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
 .equipo-acordeon summary{cursor:pointer;padding:15px 20px;font-weight:700;color:var(--arena);border-left:4px solid var(--naranja)}
 .equipo-acordeon details[open]>summary{color:var(--naranja)}
 .equipo-acordeon .rejilla{padding:16px;border-top:1px solid var(--linea)}
+
+.mapas-acordeon{display:grid;gap:8px}
+.mapas-acordeon details{margin:0;min-width:0}
+.mapas-acordeon summary{border-left:4px solid var(--naranja);padding:14px 20px;color:var(--arena)}
+.mapas-acordeon details[open]>summary{color:var(--naranja)}
+.mapas-acordeon .ficha{border:0;border-top:1px solid var(--linea)}
+.mapas-acordeon .ficha h3{display:none}
+.mapas-acordeon .ficha p{padding:0;margin:0 0 12px}
+.mapas-acordeon .foto{aspect-ratio:auto;min-height:0;margin:0;width:100%;background:#080a07}
+.mapas-acordeon .foto img{height:auto;max-height:70vh;object-fit:contain}
 </style>
 </head>
 <body>
 <nav aria-label="Principal"><div class="wrap">
 <img src="img/logo.png" alt="Escudo Mancos">
-<a href="#onward">El juego</a><a href="#modos">Modos</a><a href="#equipo">Armas y equipo</a><a href="#combate">Daño</a><a href="#mapas">Mapas</a><a href="#ligas">Ligas</a><a href="#consejos">Consejos</a><a href="#club">El club</a>
+<a href="#onward">El juego</a><a href="#club">El club</a><a href="#modos">Modos</a><a href="#equipo">Armas y equipo</a><a href="#combate">Daño</a><a href="#mapas">Mapas</a><a href="#ligas">Ligas</a><a href="#consejos">Consejos</a>
 </div></nav>
 <div class="rayas"></div>
 
@@ -121,6 +131,14 @@ footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
 <p>Si te hieren de gravedad, mueres o caes moribundo. Moribundo no puedes moverte, pero sí pedir ayuda por radio.</p>
 <p>Un compañero puede clavarte la jeringa en el cuerpo caído: recuperas el 50 % de salud y vuelves a moverte. Con 2 puntos de coste de equipo llevas una jeringa extra.</p></div>
 </div></div></section>
+
+<section id="club" class="club"><div class="wrap">
+<h2>El club Mancos</h2>
+<p class="intro">Aquí vive lo que nos hace distintos: quiénes somos, cómo nos organizamos y quién ha dejado huella. Edita los datos al inicio del script para añadir gente.</p>
+<h3>Jugadores actuales</h3><div class="rejilla" id="g-jugadores"></div>
+<h3 style="margin-top:44px">Equipos</h3><div class="rejilla" id="g-equipos"></div>
+<h3 style="margin-top:44px">Jugadores leyenda</h3><div class="rejilla" id="g-leyendas"></div>
+</div></section>
 
 <section id="modos"><div class="wrap">
 <h2>Modos de juego</h2>
@@ -155,12 +173,8 @@ footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
 
 <section id="mapas"><div class="wrap">
 <h2>Mapas</h2>
-<p class="intro">Aprender el mapa aporta más al equipo que tener buena puntería. En Quarantine puedes alternar entre el mapa limpio y el mapa con los nombres de las ubicaciones.</p>
-<div class="rejilla" id="g-mapas"></div>
-<details class="glosario-mapa"><summary>Quarantine: nombres de las zonas en español</summary>
-<div class="dos" style="padding:0 18px 16px"><ul class="lista">
-<li>Muro Norte · Patio del Muro Norte</li><li>Contenedor verde · Camiones de caudales</li><li>Pasillo Noroeste · Callejón Noroeste</li><li>Camión · Tanque Norte · Coche blanco</li><li>Impacto · Ala · Tejado Norte · Patio del Tejado Norte</li><li>Contenedores del motel · Motel</li><li>Callejón trasero · Torre VOLK · Patio del Ala</li><li>Cabina Shell · Centro incendiado</li>
-</ul><ul class="lista"><li>Transporte blindado · Gasolina para blindados</li><li>Patio del tanque · Foso Sarlacc · Centro comercial</li><li>Edificio objetivo Este · Sombras Oeste</li><li>Gasolinera · Garaje de la gasolinera</li><li>Ambulancia · Hospital · Oficina de correos</li><li>Torre Sureste · Roca Sur · Almacén</li><li>Dunas del Sur</li></ul></div></details>
+<p class="intro">Aprender el mapa aporta más al equipo que tener buena puntería. En los mapas con dos versiones puedes alternar entre el mapa limpio y el mapa con los nombres de las ubicaciones.</p>
+<div class="mapas-acordeon" id="g-mapas"></div>
 </div></section>
 
 <section id="ligas"><div class="wrap">
@@ -178,13 +192,6 @@ footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
 <ul class="lista" id="l-secundaria"></ul>
 </div></section>
 
-<section id="club" class="club"><div class="wrap">
-<h2>El club Mancos</h2>
-<p class="intro">Aquí vive lo que nos hace distintos: quiénes somos, cómo nos organizamos y quién ha dejado huella. Edita los datos al inicio del script para añadir gente.</p>
-<h3>Jugadores actuales</h3><div class="rejilla" id="g-jugadores"></div>
-<h3 style="margin-top:44px">Equipos</h3><div class="rejilla" id="g-equipos"></div>
-<h3 style="margin-top:44px">Jugadores leyenda</h3><div class="rejilla" id="g-leyendas"></div>
-</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -221,10 +228,18 @@ const ACC=[
 {n:'Linterna táctica IR',d:'Añadida en la actualización 1.8. Solo afecta a quien lleva gafas de visión nocturna.'},
 {n:'Láser IR',d:'Añadido en la 1.8. Solo lo ven los usuarios con visión nocturna.'}];
 
-const ARMAS={MARSOC:{Rifleman:['AK5C','HK416','MK16','M39 EMR','AUG A3'],Specialist:["Ballistic Shield", "Vector", "552 Commando", "M870", "M1014", "P90", "MP7A2", "MP5", "MK18", "MCX Virtus"],Support:["L86A2 LSW", "M249", "M240L", "M27"],Marksman:["M27","M39 EMR","MK17","M40A5"]},VOLK:{Rifleman:["AKM", "AK-12", "AK-103", "FAMAS", "SKS", "RPK-74M"],Specialist:[],Support:[],Marksman:[]}};
+const ARMAS={MARSOC:{Rifleman:['AK5C','HK416','MK16','M39 EMR','AUG A3'],Specialist:["Ballistic Shield", "Vector", "552 Commando", "M870", "M1014", "P90", "MP7A2", "MP5", "MK18", "MCX Virtus"],Support:["L86A2 LSW", "M249", "M240L", "M27"],Marksman:["M27","M39 EMR","MK17","M40A5"]},VOLK:{Rifleman:["AKM", "AK-12", "AK-103", "FAMAS", "SKS", "RPK-74M"],Specialist:["AK-104", "SPAS-12", "SAIGA-12", "AS VAL", "AKS-74U", "SR-VERESK", "TAR-21", "G36C", "APC9 PRO", "RPG 7"],Support:["RPK-74M", "ULTIMAX 100", "AKM", "PKM"],Marksman:["SVD", "SV-98"]}};
 
 /* Fichas completas de armas: clave = nombre en minúsculas con guiones (igual que la foto). Barras: valor de 0 a 100 */
 const FICHA_ARMAS={
+"volk-svd": {"f":"VOLK","c":"MARKSMAN","pendiente":true},
+"volk-sv-98": {"f":"VOLK","c":"MARKSMAN","pendiente":true},
+"volk-support-rpk-74m": {"f": "VOLK", "c": "SUPPORT", "pendiente": true},
+"volk-support-ultimax-100": {"f": "VOLK", "c": "SUPPORT", "pendiente": true},
+"volk-support-akm": {"f": "VOLK", "c": "SUPPORT", "pendiente": true},
+"volk-support-pkm": {"f": "VOLK", "c": "SUPPORT", "pendiente": true},
+"volk-ak-104": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-spas-12": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-saiga-12": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-as-val": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-aks-74u": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-sr-veresk": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-tar-21": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-g36c": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-apc9-pro": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-rpg-7": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true},
+
 "volk-akm":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Medio", 36], "cad": ["600 RPM", 45], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
 "volk-ak-12":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Bajo", 30], "cad": ["700 RPM", 53], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
 "volk-ak-103":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Medio", 36], "cad": ["600 RPM", 45], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
@@ -258,7 +273,8 @@ const MAPAS=[
 {id:'quarantine',n:'Quarantine',t:'Grande',d:'De los más grandes tras Downfall. Más cobertura y variedad de edificios, y pide francotiradores, pero solo con experiencia: hay muchos escondites.'},
 {id:'abandoned',n:'Abandoned',t:'El más grande',d:'Restos de helicópteros estrellados y hangares de tanques. Es corto de ancho y largo de alto. Parece cubierto, pero es más abierto de lo que aparenta. Bueno con francotirador si eres muy hábil.'},
 {id:'downfall',n:'Downfall',t:'Grande',d:'Poca cobertura y muchos edificios: VOLK defiende cómodamente desde dentro. MARSOC debe cruzar con humo sin parar. Un buen francotirador enemigo lo hace aterrador.'},
-{id:'snowpick',n:'Snowpick',t:'Grande',d:'Campos nevados, hangares y túneles. Los pasos casi no se oyen y es difícil disparar con francotirador salvo que seas experto.'}];
+{id:'arctic',n:'Arctic',t:'Mapa',d:'Mapa con nombres en español.'},
+{id:'snowpick',n:'Snowpeak',t:'Grande',d:'Campos nevados, hangares y túneles. Los pasos casi no se oyen y es difícil disparar con francotirador salvo que seas experto.'}];
 
 const LIGAS=[
 {n:'VRML',e:'VR Master League',d:['La Onward League nació en la VR Master League de 2017. Regiones: Norteamérica, Europa y Asia (APAC). Las finales se juegan en persona en un estadio de EE. UU.','Solo se compite en Uplink. Participan unos 100 equipos de todo el mundo; cada uno tiene un máximo de ocho miembros. Los comentaristas oficiales emiten por YouTube, hay premios por temporada y el campeón entra en el Salón de la Fama con una estrella. Es gratis y abierta a todos.']},
@@ -289,32 +305,34 @@ $('g-equipo').innerHTML=EQUIPO.map(ficha).join('');
 $('g-acc').innerHTML=ACC.map(ficha).join('');
 $('t-dano').innerHTML=DANO.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
 lista('l-estado',ESTADO);lista('l-normas',NORMAS);lista('l-principal',PRINCIPAL);lista('l-secundaria',SECUNDARIA);
-$('g-mapas').innerHTML=MAPAS.map(m=>{
-  if(m.id==='quarantine') return `<article class="ficha mapa-quarantine">
+const MAP_VARIANTS={"quarantine": {"clean": "img/mapas/quarantine-sin-nombres.jpg", "labels": "img/mapas/quarantine-con-nombres.webp"}, "subway": {"clean": "img/mapas/subway-sin-nombres.webp", "labels": "img/mapas/subway-con-nombres.webp"}, "cargo": {"clean": "img/mapas/cargo-sin-nombres.jpg", "labels": "img/mapas/cargo-con-nombres.jpg"}, "tanker": {"clean": "img/mapas/tanker-sin-nombres.jpg", "labels": "img/mapas/tanker-con-nombres.jpg"}, "bazaar": {"clean": "img/mapas/bazaar-sin-nombres.jpg", "labels": "img/mapas/bazaar-con-nombres.jpg"}, "downfall": {"clean": "img/mapas/downfall-sin-nombres.jpg", "labels": "img/mapas/downfall-con-nombres.jpg"}, "snowpick": {"clean": "img/mapas/snowpick-sin-nombres.jpg", "labels": "img/mapas/snowpick-con-nombres.jpg"}, "abandoned": {"clean": "img/mapas/abandoned.webp", "labels": "img/mapas/abandoned-con-nombres.png"}};
+const mapModes=Object.fromEntries(Object.keys(MAP_VARIANTS).map(id=>[id,"labels"]));
+const fichaMapa=m=>{
+  if(MAP_VARIANTS[m.id]) return `<article class="ficha mapa-quarantine">
     <span class="etq">${esc(m.t)}</span><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>
-    <div class="mapa-modos" role="group" aria-label="Mostrar nombres en el mapa Quarantine">
-      <button type="button" data-quarantine-mode="clean" aria-pressed="false">Mapa limpio</button>
-      <button type="button" data-quarantine-mode="labels" aria-pressed="true">Con nombres</button>
+    <div class="mapa-modos" role="group" aria-label="Mostrar nombres en el mapa ${esc(m.n)}">
+      <button type="button" data-map-id="${m.id}" data-map-mode="clean" aria-pressed="false">Mapa limpio</button>
+      <button type="button" data-map-id="${m.id}" data-map-mode="labels" aria-pressed="true">Con nombres</button>
     </div>
-    <div class="foto"><img id="quarantine-map-image" src="img/mapas/quarantine-con-nombres.webp" alt="Mapa Quarantine con nombres de las ubicaciones" loading="lazy" decoding="async" role="button" tabindex="0" aria-label="Ampliar mapa Quarantine"></div>
+    <div class="foto"><img id="${m.id}-map-image" data-variant-map="${m.id}" src="${MAP_VARIANTS[m.id].labels}" alt="Mapa ${esc(m.n)} con nombres" loading="lazy" decoding="async" role="button" tabindex="0" aria-label="Ampliar mapa ${esc(m.n)}"></div>
   </article>`;
-  return ficha({n:m.n,t:m.t,d:m.d,f:foto(`img/mapas/${m.id}.jpg`,'Mapa '+m.n)});
-}).join('');
-// Selector accesible: cambia solo el archivo mostrado, sin deformar ni recortar el mapa.
-$('g-mapas').addEventListener('click',e=>{
-  const btn=e.target.closest('[data-quarantine-mode]');
-  if(!btn) return;
-  const labeled=btn.dataset.quarantineMode==='labels';
-  const img=$('quarantine-map-image');
-  img.src=labeled?'img/mapas/quarantine-con-nombres.webp':'img/mapas/quarantine-sin-nombres.jpg';
-  img.alt=labeled?'Mapa Quarantine con nombres de las ubicaciones':'Mapa Quarantine sin nombres de las ubicaciones';
-  $('g-mapas').querySelectorAll('[data-quarantine-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-});
+  return ficha({n:m.n,t:m.t,d:m.d,f:foto(`img/mapas/${m.id}.${m.id==='arctic'?'png':m.id==='abandoned'?'webp':'jpg'}`,'Mapa '+m.n)});
+};
+$('g-mapas').innerHTML=MAPAS.map(m=>`<details name="mapas-juego"><summary>${esc(m.n)}</summary>${fichaMapa(m)}</details>`).join('');
+$('g-mapas').addEventListener('toggle',e=>{if(e.target.tagName==='DETAILS' && e.target.open){$('g-mapas').querySelectorAll('details').forEach(d=>{if(d!==e.target)d.open=false;});}},true);
+function setMapMode(id,mode){
+  mapModes[id]=mode;
+  const img=$(id+'-map-image');
+  img.src=MAP_VARIANTS[id][mode];
+  img.alt='Mapa '+MAPAS.find(m=>m.id===id).n+(mode==='labels'?' con nombres':' sin nombres');
+  $('g-mapas').querySelectorAll('[data-map-id="'+id+'"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mapMode===mode)));
+}
+$('g-mapas').addEventListener('click',e=>{const b=e.target.closest('[data-map-mode]');if(b)setMapMode(b.dataset.mapId,b.dataset.mapMode);});
 $('g-ligas').innerHTML=LIGAS.map(l=>ficha({n:l.n,e:l.e,d:l.d,x:l.l?`<p><a href="${l.l}">Web de la liga</a></p>`:''})).join('');
 
 const barra=(e,v)=>`<div class="est"><span>${e}</span><b>${v[0]}</b><i style="--v:${v[1]}%"></i></div>`;
 const armaCompleta=(n,s,d)=>ficha({n,c:'arma',t:d.f+' - '+d.c,f:foto(`img/armas/${s}.webp`,n,'ancha'),
- x:`<div class="datos">${barra('Daño',d.dano)}${barra('Cadencia',d.cad)}${barra('Retroceso',d.ret)}${barra('Velocidad de movimiento',d.vel)}</div><div>Cargador: <b>${d.carg}</b><br>Modos de disparo: <b>${d.modos}</b></div>`});
+ x:d.pendiente?`<p>Estadísticas del juego pendientes de añadir.</p>`:`<div class="datos">${barra('Daño',d.dano)}${barra('Cadencia',d.cad)}${barra('Retroceso',d.ret)}${barra('Velocidad de movimiento',d.vel)}</div><div>Cargador: <b>${d.carg}</b><br>Modos de disparo: <b>${d.modos}</b></div>`});
 let faccionArmas=null, tipoArmas=null;
 function pintaArmas(f,t){
   faccionArmas=f; tipoArmas=t;
@@ -327,7 +345,7 @@ function pintaArmas(f,t){
   if(!t){$('titulo-armas').textContent='';$('g-armas').innerHTML='';return;}
   const l=ARMAS[f][t];
   $('titulo-armas').textContent=f+' - '+t.toUpperCase();
-  $('g-armas').innerHTML=l.length?l.map(n=>{const k=(f==='VOLK'?'volk-':f==='MARSOC' && t==='Marksman'?'marksman-':'')+slug(n);return FICHA_ARMAS[k]?armaCompleta(n,k,FICHA_ARMAS[k]):ficha({n,p:1,d:'Ficha pendiente.'});}).join(''):ficha({n:'Próximamente',d:'Pendiente de añadir armamento de '+f+' - '+t+'.',p:1});
+  $('g-armas').innerHTML=l.length?l.map(n=>{const k=(f==='VOLK'?(t==='Support'?'volk-support-':'volk-'):f==='MARSOC' && t==='Marksman'?'marksman-':'')+slug(n);return FICHA_ARMAS[k]?armaCompleta(n,k,FICHA_ARMAS[k]):ficha({n,p:1,d:'Ficha pendiente.'});}).join(''):ficha({n:'Próximamente',d:'Pendiente de añadir armamento de '+f+' - '+t+'.',p:1});
 }
 $('tabs-armas').innerHTML=Object.keys(ARMAS).map(f=>`<button type="button" aria-controls="tabs-tipos" aria-expanded="false" data-f="${f}">${f}</button>`).join('');
 $('tabs-armas').onclick=e=>{if(e.target.dataset.f)pintaArmas(e.target.dataset.f===faccionArmas?null:e.target.dataset.f,null)};
@@ -343,20 +361,19 @@ club('g-leyendas',LEYENDAS,'Aquí irán los jugadores que han hecho historia en 
 const visor=document.getElementById('visor-imagen');
 const visorFoto=visor.querySelector('img');
 const visorModos=document.getElementById('visor-modos');
-let quarantineConCallouts=true;
+let activeVariantMap=null;
 function cambiaCallouts(conNombres){
-  quarantineConCallouts=conNombres;
-  const src=conNombres?'img/mapas/quarantine-con-nombres.webp':'img/mapas/quarantine-sin-nombres.jpg';
-  visorFoto.src=src;
-  visorFoto.alt=conNombres?'Quarantine con callouts':'Quarantine sin callouts';
-  visorModos.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.visorMap==='labels')===conNombres)));
-  const mapa=document.getElementById('quarantine-map-image');
-  if(mapa){mapa.src=src;mapa.alt=visorFoto.alt;document.querySelectorAll('[data-quarantine-mode]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.quarantineMode==='labels')===conNombres)));}
+  if(!activeVariantMap)return;
+  const mode=conNombres?'labels':'clean';
+  setMapMode(activeVariantMap,mode);
+  const img=$(activeVariantMap+'-map-image');
+  visorFoto.src=img.src;visorFoto.alt=img.alt;
+  visorModos.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.visorMap===mode)));
 }
 function abrirFoto(img){
-  const esMapa=img.id==='quarantine-map-image';
-  visorModos.classList.toggle('visible',esMapa);
-  if(esMapa){cambiaCallouts(quarantineConCallouts);}else{visorFoto.src=img.currentSrc||img.src;visorFoto.alt=img.alt;}
+  activeVariantMap=img.dataset.variantMap||null;
+  visorModos.classList.toggle('visible',!!activeVariantMap);
+  if(activeVariantMap){cambiaCallouts(mapModes[activeVariantMap]==='labels');}else{visorFoto.src=img.currentSrc||img.src;visorFoto.alt=img.alt;}
   visor.classList.add('abierto');visor.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';visor.querySelector('.visor-cerrar').focus();
 }
 function cerrarFoto(){visor.classList.remove('abierto');visor.setAttribute('aria-hidden','true');visorFoto.src='';visorModos.classList.remove('visible');document.body.style.overflow='';}
