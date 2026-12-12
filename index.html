@@ -100,6 +100,9 @@ footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
 .mapas-acordeon .ficha p{padding:0;margin:0 0 12px}
 .mapas-acordeon .foto{aspect-ratio:auto;min-height:0;margin:0;width:100%;background:#080a07}
 .mapas-acordeon .foto img{height:auto;max-height:70vh;object-fit:contain}
+#g-jugadores,#g-leyendas{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;grid-auto-rows:110px}#g-leyendas{padding:0;border-top:0}.jugador-actual{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 5px;text-align:center;min-width:0}.jugador-actual img{width:60px;height:60px;object-fit:contain;flex-shrink:0}.jugador-actual h3{margin:0;font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.leyenda-iniciales{box-sizing:border-box;width:60px;height:60px;flex-shrink:0;border:2px solid #b99a58;border-radius:50%;background:#292c25;color:#e2c17e;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+.equipo-vr{grid-column:1/-1}.plantilla-vr{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
 </style>
 </head>
 <body>
@@ -137,7 +140,8 @@ footer{padding:36px 0 56px;color:var(--tenue);font-size:.9rem}
 <p class="intro">Aquí vive lo que nos hace distintos: quiénes somos, cómo nos organizamos y quién ha dejado huella. Edita los datos al inicio del script para añadir gente.</p>
 <h3>Jugadores actuales</h3><div class="rejilla" id="g-jugadores"></div>
 <h3 style="margin-top:44px">Equipos</h3><div class="rejilla" id="g-equipos"></div>
-<h3 style="margin-top:44px">Jugadores leyenda</h3><div class="rejilla" id="g-leyendas"></div>
+<div class="equipo-acordeon" style="margin-top:44px"><details><summary>Jugadores leyenda</summary><div class="rejilla" id="g-leyendas"></div></details></div>
+<div class="tabs" style="margin-top:24px;margin-bottom:0"><button type="button" id="primer-equipo" aria-haspopup="dialog">1º Equipo oficial de Mancos VR ↗</button></div>
 </div></section>
 
 <section id="modos"><div class="wrap">
@@ -228,17 +232,19 @@ const ACC=[
 {n:'Linterna táctica IR',d:'Añadida en la actualización 1.8. Solo afecta a quien lleva gafas de visión nocturna.'},
 {n:'Láser IR',d:'Añadido en la 1.8. Solo lo ven los usuarios con visión nocturna.'}];
 
-const ARMAS={MARSOC:{Rifleman:['AK5C','HK416','MK16','M39 EMR','AUG A3'],Specialist:["Ballistic Shield", "Vector", "552 Commando", "M870", "M1014", "P90", "MP7A2", "MP5", "MK18", "MCX Virtus"],Support:["L86A2 LSW", "M249", "M240L", "M27"],Marksman:["M27","M39 EMR","MK17","M40A5"]},VOLK:{Rifleman:["AKM", "AK-12", "AK-103", "FAMAS", "SKS", "RPK-74M"],Specialist:["AK-104", "SPAS-12", "SAIGA-12", "AS VAL", "AKS-74U", "SR-VERESK", "TAR-21", "G36C", "APC9 PRO", "RPG 7"],Support:["RPK-74M", "ULTIMAX 100", "AKM", "PKM"],Marksman:["SVD", "SV-98"]}};
+const ARMAS={MARSOC:{Rifleman:['AK5C','HK416','MK16','M39 EMR','AUG A3'],Specialist:["Ballistic Shield", "Vector", "552 Commando", "M870", "M1014", "P90", "MP7A2", "MP5", "MK18", "MCX Virtus"],Support:["L86A2 LSW", "M249", "M240L", "M27"],Marksman:["M27","M39 EMR","MK17","M40A5"]},VOLK:{Rifleman:["AKM", "AK-12", "AK-103", "FAMAS", "SKS", "RPK-74M"],Specialist:["AK-104", "SPAS-12", "SAIGA-12", "AS VAL", "AKS-74U", "SR-VERESK", "TAR-21", "G36C", "APC9 PRO", "RPG 7"],Support:["RPK-74M", "ULTIMAX 100", "AKM", "PKM"],Marksman:["SVD", "SV-98", "SKS", "AKM"]}};
 
 /* Fichas completas de armas: clave = nombre en minúsculas con guiones (igual que la foto). Barras: valor de 0 a 100 */
 const FICHA_ARMAS={
-"volk-svd": {"f":"VOLK","c":"MARKSMAN","pendiente":true},
-"volk-sv-98": {"f":"VOLK","c":"MARKSMAN","pendiente":true},
-"volk-support-rpk-74m": {"f": "VOLK", "c": "SUPPORT", "pendiente": true},
-"volk-support-ultimax-100": {"f": "VOLK", "c": "SUPPORT", "pendiente": true},
-"volk-support-akm": {"f": "VOLK", "c": "SUPPORT", "pendiente": true},
-"volk-support-pkm": {"f": "VOLK", "c": "SUPPORT", "pendiente": true},
-"volk-ak-104": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-spas-12": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-saiga-12": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-as-val": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-aks-74u": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-sr-veresk": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-tar-21": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-g36c": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-apc9-pro": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true}, "volk-rpg-7": {"f": "VOLK", "c": "SPECIALIST", "pendiente": true},
+"volk-marksman-sks": {"f": "VOLK", "c": "MARKSMAN", "dano": ["Medio", 49], "cad": ["40 RPM", 10], "ret": ["Alto", 61], "vel": ["Pesada", 80], "carg": "20 balas × 2 cargadores", "modos": "Semiautomático"},
+"volk-marksman-akm": {"f": "VOLK", "c": "MARKSMAN", "dano": ["Medio", 36], "cad": ["600 RPM", 45], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 2 cargadores", "modos": "Semiautomático / automático"},
+"volk-svd": {"f": "VOLK", "c": "MARKSMAN", "dano": ["Medio", 48], "cad": ["60 RPM", 10], "ret": ["Muy alto", 100], "vel": ["Pesada", 80], "carg": "10 balas × 2 cargadores", "modos": "Semiautomático"},
+"volk-sv-98": {"f": "VOLK", "c": "MARKSMAN", "dano": ["Muy alto", 94], "cad": ["12 RPM", 10], "ret": ["Muy alto", 100], "vel": ["Pesada", 80], "carg": "10 balas × 4 cargadores", "modos": "Acción de cerrojo"},
+"volk-support-rpk-74m": {"f": "VOLK", "c": "SUPPORT", "dano": ["Medio", 43], "cad": ["600 RPM", 45], "ret": ["Alto", 59], "vel": ["Pesada", 80], "carg": "95 balas × 3 cargadores", "modos": "Semiautomático / automático"},
+"volk-support-ultimax-100": {"f": "VOLK", "c": "SUPPORT", "dano": ["Bajo", 30], "cad": ["500 RPM", 37], "ret": ["Alto", 59], "vel": ["Pesada", 80], "carg": "100 balas × 4 cargadores", "modos": "Automático"},
+"volk-support-akm": {"f": "VOLK", "c": "SUPPORT", "dano": ["Medio", 36], "cad": ["600 RPM", 45], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 7 cargadores", "modos": "Semiautomático / automático"},
+"volk-support-pkm": {"f": "VOLK", "c": "SUPPORT", "dano": ["Medio", 42], "cad": ["650 RPM", 49], "ret": ["Bajo", 37], "vel": ["Muy pesada", 76], "carg": "100 balas × 3 cargadores", "modos": "Automático"},
+"volk-ak-104": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Bajo", 23], "cad": ["600 RPM", 45], "ret": ["Muy bajo", 10], "vel": ["Ligera", 94], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"}, "volk-spas-12": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Muy alto", 100], "cad": ["60 RPM", 10], "ret": ["Muy alto", 100], "vel": ["Media", 86], "carg": "9 cartuchos + 32 de reserva", "modos": "Semiautomático"}, "volk-saiga-12": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Muy alto", 100], "cad": ["300 RPM", 22], "ret": ["Muy alto", 100], "vel": ["Media", 86], "carg": "8 cartuchos × 4 cargadores", "modos": "Semiautomático / automático"}, "volk-as-val": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Muy bajo", 12], "cad": ["900 RPM", 69], "ret": ["Muy bajo", 10], "vel": ["Ligera", 94], "carg": "20 balas × 4 cargadores", "modos": "Semiautomático / automático"}, "volk-aks-74u": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Bajo", 24], "cad": ["735 RPM", 56], "ret": ["Muy bajo", 10], "vel": ["Ligera", 94], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"}, "volk-sr-veresk": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Muy bajo", 10], "cad": ["900 RPM", 69], "ret": ["Bajo", 30], "vel": ["Ligera", 94], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"}, "volk-tar-21": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Bajo", 30], "cad": ["800 RPM", 61], "ret": ["Muy bajo", 10], "vel": ["Ligera", 94], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"}, "volk-g36c": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Bajo", 24], "cad": ["750 RPM", 57], "ret": ["Muy bajo", 10], "vel": ["Ligera", 94], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"}, "volk-apc9-pro": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Bajo", 30], "cad": ["1080 RPM", 84], "ret": ["Muy bajo", 10], "vel": ["Ligera", 94], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"}, "volk-rpg-7": {"f": "VOLK", "c": "SPECIALIST", "dano": ["Muy alto", 94], "cad": ["No aplicable", 0], "ret": ["No aplicable", 0], "vel": ["Muy pesada", 76], "carg": "1 cabeza explosiva", "modos": "Disparo único"},
 
 "volk-akm":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Medio", 36], "cad": ["600 RPM", 45], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
 "volk-ak-12":{"f": "VOLK", "c": "RIFLEMAN", "dano": ["Bajo", 30], "cad": ["700 RPM", 53], "ret": ["Muy bajo", 10], "vel": ["Media", 86], "carg": "30 balas × 4 cargadores", "modos": "Semiautomático / automático"},
@@ -285,9 +291,9 @@ const PRINCIPAL=['Si dudas, usa el AK5C (FN FNC) o el AK-12 del fusilero de cada
 const SECUNDARIA=['Los especialistas pueden poner linterna táctica a su arma secundaria. En VOLK, colócalas en callejones para cegar y frenar a los enemigos.','La secundaria del fusilero de MARSOC es la pistola de bengalas: no la uses salvo que te sobren puntos o quieras divertirte.','Hay jugadores excepcionales que disparan mejor con pistola que con el arma principal, pero no es lo normal.','Las cegadoras son muy buenas, úsalas. Desde el parche 1.8, si te alcanza una, la pantalla se pone negra en vez de blanca.','Puedes cocinar las granadas con el botón R3. Practica el tiempo en el campo de tiro para que exploten antes de que el enemigo reaccione.','Los objetos lanzados que vuelan o caen se pueden relanzar. La cegadora tiene mecha corta: si vuela hacia ti, busca cobertura. Si la granada rueda dentro de tu radio, devuélvela.','El humo confunde: bloquea la visión y apaga el sonido de los pasos. Sirve en mapas grandes, para salvar a un aliado o para llamar la atención y flanquear por otro lado.'];
 
 /* CLUB: añade objetos con id (nombre de foto), n (nombre), r (rol o descripción) */
-const JUGADORES=[]; /* ej.: {id:'nombre',n:'Nombre',r:'Fusilero · desde 2024'} */
-const EQUIPOS=[{n:'Mancos A',r:'Equipo del club'},{n:'Mancos B',r:'Equipo del club'},{n:'Mancos C',r:'Equipo del club'}];
-const LEYENDAS=[]; /* ej.: {id:'nombre',n:'Nombre',r:'Qué hizo por el club'} */
+const JUGADORES=[{id:'mnc-skasy',n:'MNC_Skasy',img:'img/jugadores/mnc-skasy.webp'},{id:'sfr301',n:'SFR301',img:'img/jugadores/sfr301.webp'},{id:'mnc-rockerhd13',n:'MNC_RockerHD13',img:'img/jugadores/mnc-rockerhd13.webp'},{id:'einar-00',n:'EINAR.00',img:'img/jugadores/einar-00.webp'},{id:'mnc-breiker',n:'MNC_Breiker',img:'img/jugadores/mnc-breiker.webp'},{id:'caperu0711',n:'Caperu0711',img:'img/jugadores/caperu0711.webp'},{id:'mnc-barcelona',n:'MNC_barcelona',img:'img/jugadores/mnc-barcelona.webp'},{id:'astures',n:'Astures',img:'img/jugadores/astures.webp'},{id:'mnc-chiuaca',n:'MNC_Chiuaca',img:'img/jugadores/mnc-chiuaca.webp'},{id:'lyre-apoli',n:'Lyre_Apoli',img:'img/jugadores/lyre-apoli.webp'},{id:'mnc-lemil7',n:'MNC_Lemil7',img:'img/jugadores/mnc-lemil7.webp'},{id:'metaluisfco',n:'MetaLuisFco',img:'img/jugadores/metaluisfco.webp'},{id:'selfo',n:'Selfo',img:'img/jugadores/selfo.webp'},{id:'vero-92',n:'Vero_92',img:'img/jugadores/vero-92.webp'},{id:'darianbuy',n:'Darianbuy',img:'img/jugadores/darianbuy.webp'},{id:'pax-75',n:'Pax_75',img:'img/jugadores/pax-75.webp'}]; /* ej.: {id:'nombre',n:'Nombre',r:'Fusilero · desde 2024'} */
+const EQUIPOS=[{n:'Mancos VR',r:'Equipo del club'},{n:'Mancos BT',r:'Equipo del club'},{n:'Mancos GM',r:'Reclutando'}];
+const LEYENDAS=[{id:'barondelarriba',n:'Barondelarriba',img:'img/jugadores/barondelarriba.webp'},{id:'iacob73',n:'Iacob73',img:'img/jugadores/iacob73.webp'},{id:'mando',n:'Mando',img:'img/jugadores/mando.webp'},{id:'bernisr',n:'BerniSR',iniciales:'BSR'},{id:'daxfrancis',n:'DaxFrancis',iniciales:'DaxF'},{"id": "anatru", "n": "Anatru", "iniciales": "AN"},{"id": "irrasta", "n": "Irrasta", "iniciales": "IR"},{"id": "j-gonzalez", "n": "J.Gonzalez", "iniciales": "JG"},{"id": "neyian", "n": "Neyian", "iniciales": "NE"},{"id": "der-robher", "n": "Der_Robher", "iniciales": "DR"},{"id": "fernan-bh", "n": "Fernan_BH", "iniciales": "FB"},{"id": "raserub-rsr6388", "n": "Raserub (RSR6388)", "iniciales": "RS"},{"id": "kikaison", "n": "Kikaison", "iniciales": "KI"},{"id": "abadejo78", "n": "abadejo78", "iniciales": "AB"},{"id": "akilesbh-01", "n": "AkilesBH_01", "iniciales": "AK"},{"id": "jose-aquiles", "n": "Jose-Aquiles_", "iniciales": "JA"},{"id": "hansel-86", "n": "Hansel_86", "iniciales": "HA"},{"id": "alazaba20", "n": "alazaba20", "iniciales": "AL"},{"id": "feragonbox91", "n": "Feragonbox91", "iniciales": "FE"},{"id": "ngs78", "n": "NGS78", "iniciales": "NG"},{"id": "xixarx", "n": "XiXaRX", "iniciales": "XX"},{"id": "abeluto", "n": "Abeluto", "iniciales": "AE"},{"id": "danielserna30", "n": "Danielserna30", "iniciales": "DS"},{"id": "pablokrumper33", "n": "Pablokrumper33", "iniciales": "PK"},{"id": "enriquetorricos", "n": "enriquetorricos", "iniciales": "ET"},{"id": "nenemeister", "n": "NeneMeister", "iniciales": "NM"},{"id": "tavo-cba", "n": "Tavo_CBA", "iniciales": "TC"},{"id": "molpe", "n": "Molpe", "iniciales": "MO"}]; /* ej.: {id:'nombre',n:'Nombre',r:'Qué hizo por el club'} */
 
 /* ==============================  RENDER  ============================== */
 const $=i=>document.getElementById(i);
@@ -345,7 +351,7 @@ function pintaArmas(f,t){
   if(!t){$('titulo-armas').textContent='';$('g-armas').innerHTML='';return;}
   const l=ARMAS[f][t];
   $('titulo-armas').textContent=f+' - '+t.toUpperCase();
-  $('g-armas').innerHTML=l.length?l.map(n=>{const k=(f==='VOLK'?(t==='Support'?'volk-support-':'volk-'):f==='MARSOC' && t==='Marksman'?'marksman-':'')+slug(n);return FICHA_ARMAS[k]?armaCompleta(n,k,FICHA_ARMAS[k]):ficha({n,p:1,d:'Ficha pendiente.'});}).join(''):ficha({n:'Próximamente',d:'Pendiente de añadir armamento de '+f+' - '+t+'.',p:1});
+  $('g-armas').innerHTML=l.length?l.map(n=>{const k=(f==='VOLK'?(t==='Support'?'volk-support-':t==='Marksman'&&['SKS','AKM'].includes(n)?'volk-marksman-':'volk-'):f==='MARSOC' && t==='Marksman'?'marksman-':'')+slug(n);return FICHA_ARMAS[k]?armaCompleta(n,k,FICHA_ARMAS[k]):ficha({n,p:1,d:'Ficha pendiente.'});}).join(''):ficha({n:'Próximamente',d:'Pendiente de añadir armamento de '+f+' - '+t+'.',p:1});
 }
 $('tabs-armas').innerHTML=Object.keys(ARMAS).map(f=>`<button type="button" aria-controls="tabs-tipos" aria-expanded="false" data-f="${f}">${f}</button>`).join('');
 $('tabs-armas').onclick=e=>{if(e.target.dataset.f)pintaArmas(e.target.dataset.f===faccionArmas?null:e.target.dataset.f,null)};
@@ -353,9 +359,11 @@ $('tabs-tipos').onclick=e=>{if(e.target.dataset.t)pintaArmas(faccionArmas,e.targ
 pintaArmas(null,null);
 
 const club=(id,a,txt)=>a.length?$(id).innerHTML=a.map(p=>ficha({n:p.n,d:p.r,f:p.id?foto(`img/jugadores/${p.id}.jpg`,p.n):''})).join(''):vacio(id,txt);
-club('g-jugadores',JUGADORES,'La plantilla actual se publicará aquí.');
-club('g-equipos',EQUIPOS);
-club('g-leyendas',LEYENDAS,'Aquí irán los jugadores que han hecho historia en Mancos.');
+$('g-jugadores').innerHTML=JUGADORES.map(p=>`<article class="ficha jugador-actual"><img src="${rutaImagen(p.img)}" alt="Escudo de ${esc(p.n)}" loading="lazy"><h3>${esc(p.n)}</h3></article>`).join('');
+const plantillaVR=[['mnc-skasy', 'MNC_Skasy'], ['astures', 'Astures'], ['mnc-breiker', 'MNC_Breiker'], ['sfr301', 'SFR301'], ['mnc-chiuaca', 'MNC_Chiuaca'], ['mnc-barcelona', 'MNC_Barcelona'], ['einar-00', 'EiNaR.00'], ['darianbuy', 'Darianbuy']].map(([id,n])=>({...JUGADORES.find(p=>p.id===id),n}));
+const plantillaBT=['mnc-rockerhd13','lyre-apoli','metaluisfco','mnc-lemil7','pax-75','selfo','caperu0711'].map(id=>JUGADORES.find(p=>p.id===id)||{id,n:'Pax_75',iniciales:'P75'}).concat([{id:'rubio-spa',n:'RUBIO_SPA',img:'img/jugadores/rubio-spa.webp'}]);
+$('g-equipos').innerHTML=EQUIPOS.map((e,i)=>i<2?`<article class="ficha equipo-vr"><h3>${esc(e.n)}</h3><div class="plantilla-vr">${(i===0?plantillaVR:plantillaBT).map(p=>`<div class="jugador-actual">${p.img?`<img src="${rutaImagen(p.img)}" alt="Escudo de ${esc(p.n)}" loading="lazy">`:`<span class="leyenda-iniciales">${esc(p.iniciales)}</span>`}<h3>${esc(p.n)}</h3></div>`).join('')}</div></article>`:ficha({n:e.n,d:e.r})).join('');
+$('g-leyendas').innerHTML=LEYENDAS.map(p=>`<article class="ficha jugador-actual">${p.iniciales?`<span class="leyenda-iniciales" aria-hidden="true">${esc(p.iniciales)}</span>`:`<img src="${rutaImagen(p.img)}" alt="Escudo de ${esc(p.n)}" loading="lazy">`}<h3>${esc(p.n)}</h3></article>`).join('');
 
 // Ampliación común de fotografías: funciona con ratón, teclado y pantallas táctiles.
 const visor=document.getElementById('visor-imagen');
@@ -376,12 +384,15 @@ function abrirFoto(img){
   if(activeVariantMap){cambiaCallouts(mapModes[activeVariantMap]==='labels');}else{visorFoto.src=img.currentSrc||img.src;visorFoto.alt=img.alt;}
   visor.classList.add('abierto');visor.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';visor.querySelector('.visor-cerrar').focus();
 }
-function cerrarFoto(){visor.classList.remove('abierto');visor.setAttribute('aria-hidden','true');visorFoto.src='';visorModos.classList.remove('visible');document.body.style.overflow='';}
+function cerrarFoto(){const devolverFoco=visorFoto.alt==='1º Equipo oficial de Mancos VR';visor.classList.remove('abierto');visor.setAttribute('aria-hidden','true');visorFoto.src='';visorModos.classList.remove('visible');document.body.style.overflow='';if(devolverFoco)document.getElementById('primer-equipo').focus();}
 visorModos.addEventListener('click',e=>{const b=e.target.closest('[data-visor-map]');if(b)cambiaCallouts(b.dataset.visorMap==='labels');});
 document.addEventListener('click',e=>{const img=e.target.closest('.foto img');if(img)abrirFoto(img);});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('.foto img')){e.preventDefault();abrirFoto(e.target);}if(e.key==='Escape'&&visor.classList.contains('abierto'))cerrarFoto();});
 visor.addEventListener('click',e=>{if(e.target===visor)cerrarFoto();});
 visor.querySelector('.visor-cerrar').addEventListener('click',cerrarFoto);
+const primerEquipo=document.getElementById('primer-equipo');
+primerEquipo.addEventListener('click',()=>{const foto=new Image();foto.src='img/jugadores/primer-equipo-mancos-vr.webp';foto.alt='1º Equipo oficial de Mancos VR';abrirFoto(foto);});
+
 </script>
 </body>
 </html>
